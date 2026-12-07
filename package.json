@@ -1,0 +1,28 @@
+{
+  "name": "vijaya-furnishers",
+  "version": "1.0.0",
+  "description": "Premium furniture e-commerce web application",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "start": "node server/server.js",
+    "server": "nodemon server/server.js",
+    "client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "db:generate": "npm run db:generate --prefix server",
+    "db:migrate": "npm run db:migrate --prefix server",
+    "db:deploy": "npm run db:deploy --prefix server",
+    "db:studio": "npm run db:studio --prefix server",
+    "admin:bootstrap": "node server/src/seed/adminBootstrap.js",
+    "lint": "eslint --resolve-plugins-relative-to client server/src client/src",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^10.1.9",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.0",
+    "prettier": "^3.3.3",
+    "supertest": "^6.3.4"
+  }
+}

@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #fbf8f3;
+    color: #33261f;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #a3542b;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: #ead9c5;
+    color: #33261f;
+  }
+
+  .wobble {
+    animation: wobble 0.5s ease-in-out;
+  }
+
+  @layer components {
+    .product-card {
+      @apply overflow-hidden rounded-2xl border border-cream-200/80 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl;
+    }
+
+    .button-secondary {
+      @apply inline-flex items-center justify-center gap-2 rounded-full border border-walnut-800 px-4 py-3 text-sm font-semibold text-walnut-900 transition hover:bg-walnut-900 hover:text-white;
+    }
+
+    .form-control {
+      @apply mt-1 w-full rounded-xl border border-cream-300 bg-white px-3 py-2.5 text-sm text-walnut-900 placeholder:text-stone-400 focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-100;
+    }
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
